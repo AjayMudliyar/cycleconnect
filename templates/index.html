@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CycleConnect — Ride Together</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <div id="cursor"></div>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a class="nav-logo" href="#">CycleConnect</a>
+    <ul class="nav-links">
+      {% for link in nav_links %}
+      <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+      {% endfor %}
+      <li><a href="#" class="nav-cta">Join Free</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="hero-tag">Cyclist Connector Platform</span>
+      <h1>Ride<span>Together.</span>Ride<span>Further.</span></h1>
+      <p class="hero-sub">
+        Discover rides, connect with local cyclists, plan group routes,
+        and build your cycling community — all in one place.
+      </p>
+      <div class="hero-btns">
+        <a href="#rides" class="btn-primary">Find a Ride</a>
+        <a href="#how"   class="btn-ghost">How It Works</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-right-bg">
+        <!-- Animated background wheel -->
+        <svg class="wheel-anim" width="600" height="600" viewBox="0 0 600 600" fill="none"
+          style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">
+          <circle cx="300" cy="300" r="280" stroke="#c8f74a" stroke-width="6"/>
+          <circle cx="300" cy="300" r="200" stroke="#c8f74a" stroke-width="3"/>
+          <circle cx="300" cy="300" r="30"  fill="#c8f74a"/>
+          <line x1="300" y1="20"  x2="300" y2="580" stroke="#c8f74a" stroke-width="2"/>
+          <line x1="20"  y1="300" x2="580" y2="300" stroke="#c8f74a" stroke-width="2"/>
+          <line x1="102" y1="102" x2="498" y2="498" stroke="#c8f74a" stroke-width="2"/>
+          <line x1="498" y1="102" x2="102" y2="498" stroke="#c8f74a" stroke-width="2"/>
+          <line x1="300" y1="20"  x2="102" y2="498" stroke="#c8f74a" stroke-width="1" opacity=".5"/>
+          <line x1="300" y1="20"  x2="498" y2="498" stroke="#c8f74a" stroke-width="1" opacity=".5"/>
+          <line x1="20"  y1="300" x2="498" y2="102" stroke="#c8f74a" stroke-width="1" opacity=".5"/>
+          <line x1="20"  y1="300" x2="498" y2="498" stroke="#c8f74a" stroke-width="1" opacity=".5"/>
+        </svg>
+
+        <!-- Cyclist SVG illustration -->
+        <svg width="380" height="340" viewBox="0 0 380 340" fill="none" style="position:relative;z-index:2">
+          <circle cx="100" cy="260" r="70" stroke="#c8f74a" stroke-width="6" fill="none"/>
+          <circle cx="280" cy="260" r="70" stroke="#c8f74a" stroke-width="6" fill="none"/>
+          <line x1="100" y1="190" x2="100" y2="330" stroke="#c8f74a" stroke-width="2" opacity=".5"/>
+          <line x1="30"  y1="260" x2="170" y2="260" stroke="#c8f74a" stroke-width="2" opacity=".5"/>
+          <line x1="51"  y1="211" x2="149" y2="309" stroke="#c8f74a" stroke-width="2" opacity=".5"/>
+          <line x1="149" y1="211" x2="51"  y2="309" stroke="#c8f74a" stroke-width="2" opacity=".5"/>
+          <line x1="280" y1="190" x2="280" y2="330" stroke="#c8f74a" stroke-width="2" opacity=".5"/>
+          <line x1="210" y1="260" x2="350" y2="260" stroke="#c8f74a" stroke-width="2" opacity=".5"/>
+          <line x1="231" y1="211" x2="329" y2="309" stroke="#c8f74a" stroke-width="2" opacity=".5"/>
+          <line x1="329" y1="211" x2="231" y2="309" stroke="#c8f74a" stroke-width="2" opacity=".5"/>
+          <line x1="100" y1="260" x2="190" y2="160" stroke="#e05b2a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="190" y1="160" x2="280" y2="260" stroke="#e05b2a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="190" y1="160" x2="190" y2="220" stroke="#e05b2a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="100" y1="260" x2="190" y2="220" stroke="#e05b2a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="190" y1="160" x2="155" y2="130" stroke="#c8f74a" stroke-width="6" stroke-linecap="round"/>
+          <rect x="130" y="120" width="50" height="12" rx="6" fill="#c8f74a"/>
+          <line x1="190" y1="160" x2="230" y2="140" stroke="#c8f74a" stroke-width="6" stroke-linecap="round"/>
+          <line x1="220" y1="128" x2="240" y2="152" stroke="#c8f74a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="170" cy="100" r="24" fill="#c8f74a"/>
+          <line x1="170" y1="124" x2="200" y2="160" stroke="#f2ede6" stroke-width="8" stroke-linecap="round"/>
+          <line x1="185" y1="140" x2="228" y2="145" stroke="#f2ede6" stroke-width="7" stroke-linecap="round"/>
+          <line x1="200" y1="160" x2="175" y2="210" stroke="#f2ede6" stroke-width="7" stroke-linecap="round"/>
+          <line x1="175" y1="210" x2="190" y2="240" stroke="#f2ede6" stroke-width="7" stroke-linecap="round"/>
+          <line x1="200" y1="160" x2="220" y2="215" stroke="#f2ede6" stroke-width="7" stroke-linecap="round"/>
+          <line x1="220" y1="215" x2="200" y2="240" stroke="#f2ede6" stroke-width="7" stroke-linecap="round"/>
+          <path d="M146 100 Q160 64 194 78" stroke="#e05b2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="100" cy="260" r="10" fill="#c8f74a"/>
+          <circle cx="280" cy="260" r="10" fill="#c8f74a"/>
+          <circle cx="190" cy="220" r="10" fill="#e05b2a"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num">{{ stats.active_cyclists }}</div>
+        <div class="stat-label">Active Cyclists</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">{{ stats.rides_this_week }}</div>
+        <div class="stat-label">Rides this Week</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">{{ stats.cities_covered }}</div>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Find Rides</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Connect Cyclists</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Plan Routes</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Track Progress</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Build Community</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Explore Trails</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Find Rides</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Connect Cyclists</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Plan Routes</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Track Progress</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Build Community</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Explore Trails</span><span class="marquee-dot">·</span>
+    </div>
+  </div>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section id="how">
+    <span class="section-tag reveal">Process</span>
+    <h2 class="section-title reveal">How CycleConnect<br>Works</h2>
+    <p class="section-body reveal">From sign-up to saddle in minutes. Join thousands of riders already connecting through our platform.</p>
+
+    <div class="how-grid">
+      <div class="steps">
+        {% for step in steps %}
+        <div class="step {% if step.active %}active{% endif %} reveal">
+          <div class="step-num">{{ step.number }}</div>
+          <div class="step-content">
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Map Mock -->
+      <div class="map-mock reveal">
+        <div class="map-grid"></div>
+        <svg class="map-route" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M20,35 Q38,45 55,60 Q65,68 72,28" stroke="#c8f74a" stroke-width=".8" fill="none" stroke-dasharray="3,2" opacity=".6"/>
+        </svg>
+        <div class="pin pin-a"><div style="transform:rotate(45deg);font-size:14px;">🚴</div></div>
+        <div class="pin pin-b" style="border-radius:50%;"><div style="font-size:14px;">📍</div></div>
+        <div class="pin pin-c"><div style="transform:rotate(45deg);font-size:14px;">🚴</div></div>
+        <div class="map-label label-a">Alex M.</div>
+        <div class="map-label label-b">Start Point</div>
+        <div class="map-label label-c">Sarah K.</div>
+        <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(19,23,29,.92);padding:18px 20px;border-top:1px solid rgba(255,255,255,.08);">
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6b7280;margin-bottom:8px;">Upcoming Ride · 6:30 AM Tomorrow</div>
+          <div style="font-weight:700;font-size:17px;color:#f2ede6;">Lakefront Morning Loop</div>
+          <div style="display:flex;gap:24px;margin-top:12px;">
+            <span style="font-size:13px;color:#c8f74a;">42 km</span>
+            <span style="font-size:13px;color:#6b7280;">Moderate pace</span>
+            <span style="font-size:13px;color:#6b7280;">8 riders</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RIDES FEED ── -->
+  <section id="rides">
+    <div class="rides-header">
+      <div>
+        <span class="section-tag reveal">Upcoming</span>
+        <h2 class="section-title reveal">Open Rides<br>Near You</h2>
+      </div>
+      <a href="#" class="btn-ghost reveal" style="white-space:nowrap;align-self:flex-end;">View All Rides →</a>
+    </div>
+
+    <div class="rides-grid">
+      {% for ride in rides %}
+      <div class="ride-card reveal">
+        <div class="ride-card-img">
+          <div class="card-photo {{ ride.photo_class }}">{{ ride.emoji }}</div>
+          <span class="ride-difficulty {{ ride.diff_class }}">{{ ride.difficulty }}</span>
+        </div>
+        <div class="ride-card-body">
+          <div class="ride-route">{{ ride.route }}</div>
+          <h3>{{ ride.title }}</h3>
+          <div class="ride-meta">
+            <div class="meta-item">
+              <span class="meta-label">Distance</span>
+              <span class="meta-value">{{ ride.distance_km }} km</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Date</span>
+              <span class="meta-value">{{ ride.date }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Pace</span>
+              <span class="meta-value">{{ ride.pace_kmh }} km/h</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Elevation</span>
+              <span class="meta-value">{{ ride.elevation_m }} m</span>
+            </div>
+          </div>
+          <div class="ride-footer">
+            <div class="avatars">
+              {% for emoji in ride.riders %}
+              <div class="avatar">{{ emoji }}</div>
+              {% endfor %}
+              <div class="avatar" style="background:#c8f74a;color:#0a0a0a;font-size:10px;font-weight:700;">+{{ ride.extra_riders }}</div>
+            </div>
+            <button class="join-btn">Join Ride</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ── COMMUNITY ── -->
+  <section id="community">
+    <div class="community-layout">
+      <div>
+        <span class="section-tag reveal">Community</span>
+        <h2 class="section-title reveal">Your Tribe<br>of Riders</h2>
+        <p class="section-body reveal">Connect with cyclists who match your style, pace, and goals. From weekend warriors to everyday commuters.</p>
+
+        <div class="feature-list">
+          {% for feature in features %}
+          <div class="feature-item reveal">
+            <div class="feat-icon">{{ feature.icon }}</div>
+            <div class="feat-text">
+              <h4>{{ feature.title }}</h4>
+              <p>{{ feature.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="profiles">
+        {% for cyclist in cyclists %}
+        <div class="profile-card reveal">
+          <div class="profile-top">
+            <div class="profile-avi">{{ cyclist.avatar }}</div>
+            <div>
+              <div class="profile-name">{{ cyclist.name }}</div>
+              <div class="profile-loc">📍 {{ cyclist.location }}</div>
+            </div>
+          </div>
+          <div class="profile-tags">
+            {% for tag in cyclist.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <div class="profile-rides">
+            <span>{{ cyclist.rides_count }}</span> rides · <span>{{ cyclist.km_this_year }} km</span> this year
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <div class="cta-section">
+    <h2 class="reveal">Ready to Roll?</h2>
+    <p class="reveal">Join 12,000+ cyclists already connecting, riding, and pushing each other further every day.</p>
+    <a href="#" class="btn-dark reveal">Create Free Account</a>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#">CycleConnect</a>
+        <p>The platform that brings cyclists together. Find rides, make friends, go further.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          {% for item in footer.product_links %}
+          <li><a href="#">{{ item }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Community</h5>
+        <ul>
+          {% for item in footer.community_links %}
+          <li><a href="#">{{ item }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          {% for item in footer.company_links %}
+          <li><a href="#">{{ item }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>{{ footer.copyright }}</p>
+      <div class="socials">
+        <a class="social-icon" href="#">𝕏</a>
+        <a class="social-icon" href="#">in</a>
+        <a class="social-icon" href="#">ig</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
